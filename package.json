@@ -1,0 +1,30 @@
+{
+  "name": "learn-and-play-chess",
+  "version": "1.0.0",
+  "description": "Learn and play chess in Vietnamese: lessons, puzzles, games against the computer or a friend, and a coach, on a 3D board.",
+  "private": true,
+  "type": "module",
+  "homepage": "https://thaobui2004.github.io/learn-and-play-chess/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thaobui2004/learn-and-play-chess.git"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node --test tests/e2e/*.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3"
+  }
+}
