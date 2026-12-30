@@ -1,5 +1,5 @@
 // The coach: finds hanging pieces, grades moves and explains them in Vietnamese.
-import { nameOf, colorOf, other } from '../engine/game.js';
+import { sq, nameOf, colorOf, other } from '../engine/game.js';
 import { VALUE, NAME } from '../engine/pieces.js';
 import { deepen, MATE } from './search.js';
 
@@ -40,6 +40,42 @@ export const describe = (m) =>
 
 const at = (g, i) => `${NAME[g.board[i].toLowerCase()]} ở ${nameOf(i)}`;
 
+const DEVELOPMENT_MOVES = 10;
+const squares = (...names) => names.map(sq);
+
+/**
+ * The opening principle a move ignores, or null. The engine's evaluation is too
+ * coarse to notice these, so the coach checks them itself.
+ */
+function principle(g, m) {
+  if (g.full > DEVELOPMENT_MOVES || m.captured || m.castle || m.promo) return null;
+  const us = g.turn;
+  const type = m.piece.toLowerCase();
+  const threatened = hanging(g, us).includes(m.from);
+  g.make(m);
+  const givesCheck = g.inCheck();
+  g.undo();
+  if (givesCheck || threatened) return null;
+
+  const home = us === 'w' ? squares('b1', 'g1', 'c1', 'f1') : squares('b8', 'g8', 'c8', 'f8');
+  const developed = home.filter((i) => !'nb'.includes(g.board[i].toLowerCase() || '-')).length;
+  if (type === 'q' && developed < 2)
+    return 'Hậu ra quá sớm dễ bị đuổi. Hãy đưa Mã và Tượng ra trước';
+  if (type === 'k' && !g.inCheck() && g.castle.toLowerCase() !== g.castle.toUpperCase()) {
+    const rights = us === 'w' ? /[KQ]/ : /[kq]/;
+    if (rights.test(g.castle)) return 'Đi Vua lúc này là mất quyền nhập thành';
+  }
+  if (type === 'n' && ((m.to & 7) === 0 || (m.to & 7) === 7))
+    return 'Mã ở rìa bàn kiểm soát rất ít ô. Hãy đưa Mã về phía trung tâm';
+  if (type === 'p' && ((m.from & 7) === 0 || (m.from & 7) === 7))
+    return 'Đẩy Tốt ở cột biên chưa giúp gì cho trung tâm';
+  const forward = us === 'w' ? -8 : 8;
+  const centrePawns = us === 'w' ? squares('d2', 'e2') : squares('d7', 'e7');
+  if ((type === 'n' || type === 'b') && centrePawns.some((i) => g.board[i] && m.to === i + forward))
+    return 'Nước này chặn Tốt trung tâm của con, làm các quân khác khó ra';
+  return null;
+}
+
 // Why a move is worth playing, judged from the position before it.
 export function reasons(g, m) {
   const us = g.turn,
@@ -65,38 +101,50 @@ export function reasons(g, m) {
   const home = us === 'w' ? 7 : 0;
   if ((t === 'n' || t === 'b') && m.from >> 3 === home) out.push('đưa quân nhẹ ra trận');
   if (t === 'p' && [27, 28, 35, 36].includes(m.to)) out.push('chiếm trung tâm');
-  return out.length ? out : ['cải thiện vị trí quân'];
+  return out.length ? out : ['nước đi an toàn, không để hở quân'];
+}
+
+/** The best move that also makes sense to a beginner. */
+function teachingMove(g, list) {
+  const close = list.filter((entry) => entry.score >= list[0].score - 60);
+  return (close.find((entry) => !principle(g, entry.move)) ?? list[0]).move;
 }
 
 export function hint(g) {
-  const best = deepen(g, 4, 2000)[0];
+  const move = teachingMove(g, deepen(g, 4, 2000));
   return {
-    move: best.move,
-    text: `Thầy gợi ý ${describe(best.move)}: ${reasons(g, best.move).slice(0, 2).join(', ')}.`,
+    move,
+    text: `Thầy gợi ý ${describe(move)}: ${reasons(g, move).slice(0, 2).join(', ')}.`,
   };
 }
 
-// Grades the move just played. `g` is the position before that move.
+/**
+ * Grades the move just played.
+ * @param {import('../engine/game.js').Game} g the position before the move
+ */
 export function review(g, m) {
-  const list = deepen(g, 3, 1800),
-    best = list[0];
+  const list = deepen(g, 3, 1800);
+  const best = list[0];
   const mine = list.find(
     (s) => s.move.from === m.from && s.move.to === m.to && s.move.promo === m.promo,
   );
   const loss = best.score - mine.score;
   const us = g.turn;
+  const rule = principle(g, m);
   g.make(m);
-  const st = g.status(),
-    danger = hanging(g, us);
-  const warn = danger.length ? `${at(g, danger[0])} đang có thể bị ăn.` : '';
+  const st = g.status();
+  const danger = hanging(g, us);
+  const warn = danger.length ? `Cẩn thận: ${at(g, danger[0])} đang có thể bị ăn.` : '';
   g.undo();
+
   if (st.reason === 'mate')
     return { grade: 'great', title: 'Chiếu hết!', text: 'Con đã thắng ván cờ. Thầy khen!' };
+  const better = teachingMove(g, list);
   if (st.over)
     return {
       grade: 'ok',
       title: 'Ván cờ hoà',
-      text: loss > 150 ? `Đáng tiếc, ${describe(best.move)} mạnh hơn nhiều.` : '',
+      text: loss > 150 ? `Đáng tiếc, ${describe(better)} mạnh hơn nhiều.` : '',
     };
   if (best.score > MATE - 100 && mine.score < MATE - 100)
     return {
@@ -105,26 +153,57 @@ export function review(g, m) {
       text: `Con có thể chiếu hết bằng ${describe(best.move)}.`,
       best: best.move,
     };
-  if (loss <= 30)
-    return { grade: 'great', title: 'Nước rất tốt', text: `${cap(reasons(g, m)[0])}. ${warn}` };
-  if (loss <= 90)
+
+  const lesson = rule ? `${rule}.` : '';
+  const say = (...parts) => parts.filter(Boolean).join(' ');
+  if (loss > 90)
+    return {
+      grade: 'bad',
+      title: loss > 250 ? 'Sai lầm' : 'Chưa chính xác',
+      text: say(
+        warn,
+        lesson,
+        `Nên đi ${describe(better)}: ${reasons(g, better)[0]}.`,
+        'Con có thể bấm “Đi lại” để thử lại.',
+      ),
+      best: better,
+    };
+  const suggestion =
+    better.from !== m.from || better.to !== m.to ? `Thử so với ${describe(better)}.` : '';
+  if (rule)
     return {
       grade: 'ok',
-      title: 'Nước ổn',
-      text: `${warn} Còn một lựa chọn nhỉnh hơn: ${describe(best.move)}.`,
-      best: best.move,
+      title: 'Chưa hay lắm',
+      text: say(lesson, warn, suggestion),
+      best: better,
     };
-  return {
-    grade: 'bad',
-    title: loss > 250 ? 'Sai lầm' : 'Chưa chính xác',
-    text: `${warn} Nên đi ${describe(best.move)}: ${reasons(g, best.move)[0]}. Con có thể bấm “Đi lại” để thử lại.`,
-    best: best.move,
-  };
+  if (warn) return { grade: 'ok', title: 'Để ý nhé', text: say(warn, suggestion), best: better };
+  if (loss <= 30)
+    return { grade: 'great', title: 'Nước rất tốt', text: `${cap(reasons(g, m)[0])}.` };
+  return { grade: 'ok', title: 'Nước ổn', text: suggestion, best: better };
 }
+
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
-// Explains the opponent move.
+/**
+ * Explains the opponent's move, putting what the learner should react to first.
+ * @param {import('../engine/game.js').Game} g the position before the move
+ */
 export function explain(g, m) {
+  const mover = g.turn;
   const why = reasons(g, m)[0];
-  return `Đối phương đi ${describe(m)}: ${why}.`;
+  g.make(m);
+  const check = g.inCheck();
+  const loose = hanging(g, mover);
+  const threatened = hanging(g, other(mover));
+  const notes = [
+    check && 'Con đang bị chiếu, hãy cứu Vua trước.',
+    !check &&
+      loose.length &&
+      `Cơ hội: ${at(g, loose[0])} của đối phương đang hở. Con tìm cách ăn nhé.`,
+    threatened.length && `Chú ý: ${at(g, threatened[0])} của con đang bị đe doạ.`,
+  ].filter(Boolean);
+  g.undo();
+  const head = `Đối phương đi ${describe(m)}`;
+  return notes.length ? `${head}. ${notes.join(' ')}` : `${head}: ${why}.`;
 }
