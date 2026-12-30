@@ -4,7 +4,7 @@ import { LESSONS } from './content/lessons.js';
 import { PUZZLES } from './content/puzzles.js';
 
 const STORAGE_KEY = 'covua-v1';
-export const TABS = ['learn', 'puzzles', 'play', 'coach'];
+export const TABS = ['learn', 'puzzles', 'coach', 'play'];
 
 const newMatch = () => ({ moves: [], human: 'w', level: 2, friend: false });
 
