@@ -51,6 +51,8 @@ The move generator is verified with [perft](https://www.chessprogramming.org/Per
 
 ## Architecture
 
+Full technical documentation with diagrams is in [`docs/`](docs/README.md).
+
 ```
 src/
 ├── index.html
