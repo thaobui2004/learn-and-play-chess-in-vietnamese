@@ -1,10 +1,10 @@
 # Learn and Play Chess
 
-[![CI](https://github.com/thaobui2004/learn-and-play-chess/actions/workflows/ci.yml/badge.svg)](https://github.com/thaobui2004/learn-and-play-chess/actions/workflows/ci.yml)
+[![CI](https://github.com/thaobui2004/learn-and-play-chess-in-vietnamese/actions/workflows/ci.yml/badge.svg)](https://github.com/thaobui2004/learn-and-play-chess-in-vietnamese/actions/workflows/ci.yml)
 
 A browser app that teaches chess to Vietnamese-speaking beginners, from the first pawn move to a full game with a coach. The interface is entirely in Vietnamese.
 
-**[Live demo](https://thaobui2004.github.io/learn-and-play-chess/)**
+**[Live demo](https://thaobui2004.github.io/learn-and-play-chess-in-vietnamese/)**
 
 ![A game played on the 3D board, ending in checkmate](docs/images/demo.gif)
 
@@ -32,8 +32,8 @@ A browser app that teaches chess to Vietnamese-speaking beginners, from the firs
 The app is plain HTML, CSS and ES modules, with no build step. You need [Node.js](https://nodejs.org) 20 or later for the dev server and tests.
 
 ```bash
-git clone https://github.com/thaobui2004/learn-and-play-chess.git
-cd learn-and-play-chess
+git clone https://github.com/thaobui2004/learn-and-play-chess-in-vietnamese.git
+cd learn-and-play-chess-in-vietnamese
 npm install
 npm start          # http://localhost:8000
 ```
