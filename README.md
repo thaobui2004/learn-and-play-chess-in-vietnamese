@@ -12,8 +12,8 @@ A browser app that teaches chess to Vietnamese-speaking beginners, from the firs
 
 - **13 interactive lessons:** the board, how each piece moves, capturing, check and checkmate, draws, castling, en passant and promotion.
 - **8 puzzles** with hints: free pieces, forks, skewers and mates in one.
+- **Play with a coach:** every move is reviewed against the engine and basic opening principles, hints are available on request, pieces in danger are circled, and a bad move can be taken back.
 - **Play** against the computer at four levels, or with a friend on the same device.
-- **Play with a coach:** every move is reviewed and explained, hints are available on request, pieces in danger are circled, and a bad move can be taken back.
 - **3D wooden board** that rotates and zooms, with a top-down view and a flat fallback for devices without WebGL.
 - Progress and unfinished games are saved in the browser. No account and no backend.
 
@@ -76,3 +76,7 @@ scripts/              local static server
 ## Deployment
 
 The `Deploy to GitHub Pages` workflow publishes `src/` on every push to `main`. In the repository, set **Settings → Pages → Source** to **GitHub Actions**.
+
+## License
+
+[MIT](LICENSE) © 2026 Thao Bui

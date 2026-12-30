@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Learn and play chess in Vietnamese: lessons, puzzles, games against the computer or a friend, and a coach, on a 3D board.",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "homepage": "https://thaobui2004.github.io/learn-and-play-chess/",
   "repository": {
