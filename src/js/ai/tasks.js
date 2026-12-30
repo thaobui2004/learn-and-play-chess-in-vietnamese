@@ -1,7 +1,8 @@
-import { Game } from './engine.js';
-import { chooseMove, hint, review, explain } from './ai.js';
+import { Game } from '../engine/game.js';
+import { chooseMove } from './search.js';
+import { hint, review, explain } from './coach.js';
 
-// Dựng lại ván từ danh sách nước đi để giữ lịch sử lặp thế cờ
+// Rebuild a game from its move list, which also restores repetition history.
 export function replay(moves, fen) {
   const g = new Game(fen);
   for (const m of moves) g.make(m);

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Học và chơi cờ vua</title>
+    <meta
+      name="description"
+      content="Khóa học cờ vua bằng tiếng Việt cho người mới: bài học, câu đố, chơi với máy nhiều mức độ hoặc với bạn, và chơi thật có thầy hướng dẫn, trên bàn cờ gỗ 3D. A Vietnamese beginner chess course and game with a coach."
+    />
+    <meta property="og:title" content="Học và chơi cờ vua" />
+    <meta
+      property="og:description"
+      content="Learn and play chess in Vietnamese, on a 3D board with a built-in coach."
+    />
+    <meta
+      property="og:image"
+      content="https://thaobui2004.github.io/learn-and-play-chess/preview.png"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Khóa học vỡ lòng cho trò chơi trí tuệ của cả thế giới</p>
+        <h1>Học và chơi cờ vua <span aria-hidden="true">♞&#xFE0E;</span></h1>
+        <div class="rule"><span>Biết luật · Tập đòn · Vào ván</span></div>
+        <svg class="scene" viewBox="0 0 660 180" aria-hidden="true">
+          <path d="M6 172h648" />
+          <!-- child holding up a pawn -->
+          <circle cx="62" cy="38" r="15" />
+          <path class="f" d="M47 36q2-22 22-18t9 16q-14-10-31 2Z" />
+          <path
+            d="M48 58q14-9 28 0l5 76H43ZM54 134v36M70 134v36M76 62l24-12 3-30M48 62q-12 20-2 46"
+          />
+          <circle class="f" cx="103" cy="14" r="6" />
+          <path class="f" d="M97 28h12l-3-10h-6Z" />
+          <!-- two players at the table -->
+          <circle cx="222" cy="68" r="17" />
+          <path class="f" d="M205 68q-2-24 20-20 18 4 14 16-16-10-34 4Z" />
+          <path
+            d="M204 90q18-10 34 0 10 40 0 66h-36q-10-32 2-66ZM230 108l74 2M186 170q4-24 36-14t40 14Z"
+          />
+          <circle cx="440" cy="68" r="17" />
+          <path class="f" d="M423 62q8-22 30-10l3 10q-16-8-33 0Z" />
+          <circle cx="432" cy="70" r="6" />
+          <path
+            d="M424 90q18-10 34 0 10 36 0 66h-36q-10-32 2-66ZM428 112l-24 34 18-62M400 170q4-24 36-14t40 14Z"
+          />
+          <path d="M290 124h84v9h-84ZM300 133v37M364 133v37" />
+          <g class="f">
+            <path
+              d="M304 124l3-6h2v-8h-2a6 6 0 1 1 8 0h-2v8h2l3 6ZM346 124l3-6h2v-12h-3v-8h4v4h3v-4h4v4h3v-4h4v8h-3v12h2l3 6Z"
+            />
+          </g>
+          <path d="M329 124l2-7q-6-3-3-14l10-9 2 5 6 4-3 6-6-2 3 10 2 7Z" />
+          <path d="M266 160q10 14 22 0ZM378 160q10 14 22 0Z" />
+          <circle class="f" cx="478" cy="30" r="6" />
+          <circle cx="466" cy="44" r="3.5" />
+          <circle cx="458" cy="54" r="2" />
+          <!-- child watching -->
+          <circle cx="530" cy="128" r="15" />
+          <path class="f" d="M516 124q4-20 22-14 12 6 6 16-12-12-28-2Z" />
+          <path d="M534 143l14 27h62q6-20-26-22t-40 0M606 170l12-30 16-6M546 170l8-16" />
+        </svg>
+      </header>
+
+      <nav role="tablist" aria-label="Chọn phần">
+        <button type="button" role="tab" data-tab="learn">
+          <i aria-hidden="true">♙&#xFE0E;</i
+          ><span><b>Học</b><small id="n-learn">bài học</small></span>
+        </button>
+        <button type="button" role="tab" data-tab="puzzles">
+          <i aria-hidden="true">♘&#xFE0E;</i
+          ><span><b>Thế cờ</b><small id="n-puzzles">câu đố</small></span>
+        </button>
+        <button type="button" role="tab" data-tab="play">
+          <i aria-hidden="true">♖&#xFE0E;</i><span><b>Chơi</b><small>máy hoặc bạn</small></span>
+        </button>
+        <button type="button" role="tab" data-tab="coach">
+          <i aria-hidden="true">♔&#xFE0E;</i
+          ><span><b>Cùng thầy</b><small>có hướng dẫn</small></span>
+        </button>
+      </nav>
+
+      <div class="stage">
+        <section id="panel" aria-label="Nội dung"></section>
+        <section class="boardwrap" aria-label="Bàn cờ">
+          <div class="boardbox">
+            <div id="board"></div>
+            <div id="promo" hidden role="dialog" aria-label="Chọn quân phong cấp">
+              <p>Phong cấp thành</p>
+              <button type="button" value="q">♛&#xFE0E;<small>Hậu</small></button>
+              <button type="button" value="r">♜&#xFE0E;<small>Xe</small></button>
+              <button type="button" value="b">♝&#xFE0E;<small>Tượng</small></button>
+              <button type="button" value="n">♞&#xFE0E;<small>Mã</small></button>
+            </div>
+          </div>
+          <div id="tools" class="row">
+            <button type="button" class="btn" id="flip">Xoay bàn</button>
+            <button type="button" class="btn" id="top" aria-pressed="false" data-3d>
+              Nhìn từ trên
+            </button>
+            <button type="button" class="btn" id="home" data-3d>Góc mặc định</button>
+          </div>
+          <p class="hint3d">Kéo ngang để xoay bàn, chụm hai ngón để phóng to.</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
