@@ -75,9 +75,22 @@ scripts/              local static server
 - The **coach** is rule-based: it compares your move with the engine's best one and describes captures, threats and development in Vietnamese.
 - The only runtime dependencies are [three.js](https://threejs.org) and Google Fonts, both loaded from a CDN.
 
-## Deployment
+## Limitations
 
-The `Deploy to GitHub Pages` workflow publishes `src/` on every push to `main`. In the repository, set **Settings → Pages → Source** to **GitHub Actions**.
+- **The app is in Vietnamese only.**
+- **You cannot play over the internet.** Two people can play together only by sharing one phone or computer.
+- **The computer is made for beginners.** Experienced players will find it easy, even on the hardest level.
+- **The coach is not a real teacher.** It follows fixed rules, only looks a few moves ahead, and can miss clever traps. It may sometimes praise or criticise a move wrongly. You cannot ask it questions.
+- **Your progress stays on one device.** It does not move to another phone or browser, and clearing your browser data erases it.
+- **An internet connection is needed** to open the app and to show the 3D board.
+- **The 3D board needs touch or a mouse.** It cannot be played with the keyboard alone.
+
+## References
+
+This project was inspired by two earlier works. Its code, artwork and 3D pieces were made for this project.
+
+- [Learn and Play Go](https://claude.ai/artifact/SsvqVSY58CDuxBNuhaanoU): the layout of lessons, puzzles and play.
+- [Opening Atlas](https://claude.ai/artifact/RJ23SmkZ6K1orkKPHZCvCv) by Andre Spencer: the look of the 3D chess board.
 
 ## License
 
