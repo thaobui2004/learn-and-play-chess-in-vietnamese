@@ -1,6 +1,78 @@
-# learn-and-play-chess
+# Learn and Play Chess
 
-Web app tiếng Việt dạy người mới chơi cờ vua: bài học, thế cờ, chơi với máy (4 mức) hoặc với bạn, và chơi có thầy hướng dẫn. Bàn cờ 3D (three.js), tự chuyển sang bàn phẳng khi máy không chạy được 3D.
+[![CI](https://github.com/thaobui2004/learn-and-play-chess/actions/workflows/ci.yml/badge.svg)](https://github.com/thaobui2004/learn-and-play-chess/actions/workflows/ci.yml)
 
-- Chạy thử: `python3 -m http.server` rồi mở http://localhost:8000
-- Kiểm thử: `node --test tests/*.test.mjs`
+A browser app that teaches chess to Vietnamese-speaking beginners, from the first pawn move to a full game with a coach. The interface is entirely in Vietnamese.
+
+**[Live demo](https://thaobui2004.github.io/learn-and-play-chess/)**
+
+![A game played on the 3D board, ending in checkmate](docs/images/demo.gif)
+
+## Features
+
+- **13 interactive lessons:** the board, how each piece moves, capturing, check and checkmate, draws, castling, en passant and promotion.
+- **8 puzzles** with hints: free pieces, forks, skewers and mates in one.
+- **Play** against the computer at four levels, or with a friend on the same device.
+- **Play with a coach:** every move is reviewed and explained, hints are available on request, pieces in danger are circled, and a bad move can be taken back.
+- **3D wooden board** that rotates and zooms, with a top-down view and a flat fallback for devices without WebGL.
+- Progress and unfinished games are saved in the browser. No account and no backend.
+
+## Screenshots
+
+| Home                                 | Lesson                                   |
+| ------------------------------------ | ---------------------------------------- |
+| ![Home screen](docs/images/home.png) | ![Knight lesson](docs/images/lesson.png) |
+
+| Puzzle                            | Coach                                         |
+| --------------------------------- | --------------------------------------------- |
+| ![Puzzle](docs/images/puzzle.png) | ![Game with the coach](docs/images/coach.png) |
+
+## Getting started
+
+The app is plain HTML, CSS and ES modules, with no build step. You need [Node.js](https://nodejs.org) 20 or later for the dev server and tests.
+
+```bash
+git clone https://github.com/thaobui2004/learn-and-play-chess.git
+cd learn-and-play-chess
+npm install
+npm start          # http://localhost:8000
+```
+
+## Testing
+
+```bash
+npm test                              # unit tests: rules, AI, lesson content
+npx playwright install chromium       # once
+npm run test:e2e                      # end-to-end tests in a real browser
+npm run lint && npm run format:check
+```
+
+The move generator is verified with [perft](https://www.chessprogramming.org/Perft) counts, covering castling, en passant, promotion and pinned pieces.
+
+## Architecture
+
+```
+src/
+├── index.html
+├── styles/main.css
+└── js/
+    ├── main.js       entry point, connects the parts
+    ├── state.js      saved progress and current screen state
+    ├── engine/       chess rules: move generation and game results
+    ├── ai/           evaluation, search, coach and Web Worker
+    ├── board/        3D board (three.js) and flat fallback
+    ├── content/      lessons and puzzles
+    ├── modes/        behavior of lessons, puzzles and games
+    └── ui/           side panels and DOM helpers
+tests/                unit and end-to-end tests
+scripts/              local static server
+```
+
+- The **engine** has no DOM dependencies, so it runs the same in the page, in a worker and in Node.
+- The **computer player** uses negamax with alpha-beta pruning, quiescence search and iterative deepening. It runs in a Web Worker so the page stays responsive.
+- The **coach** is rule-based: it compares your move with the engine's best one and describes captures, threats and development in Vietnamese.
+- The only runtime dependencies are [three.js](https://threejs.org) and Google Fonts, both loaded from a CDN.
+
+## Deployment
+
+The `Deploy to GitHub Pages` workflow publishes `src/` on every push to `main`. In the repository, set **Settings → Pages → Source** to **GitHub Actions**.
